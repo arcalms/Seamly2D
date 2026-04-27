@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DialogButtonholeRow</class>
+ <widget class="QDialog" name="DialogButtonholeRow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>420</width><height>620</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Buttonhole Row</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <item>
+    <!-- ═══ PATH GROUP ═══ -->
+    <widget class="QGroupBox" name="path_GroupBox">
+     <property name="title"><string>Path</string></property>
+     <layout class="QVBoxLayout">
+      <item>
+       <layout class="QHBoxLayout">
+        <item><widget class="QRadioButton" name="straight_RadioButton"><property name="text"><string>Straight line</string></property><property name="checked"><bool>true</bool></property></widget></item>
+        <item><widget class="QRadioButton" name="curve_RadioButton"><property name="text"><string>Along curve</string></property></widget></item>
+        <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+       </layout>
+      </item>
+      <!-- Straight panel -->
+      <item>
+       <widget class="QWidget" name="straight_Widget">
+        <layout class="QFormLayout">
+         <item row="0" column="0"><widget class="QLabel"><property name="text"><string>Start:</string></property></widget></item>
+         <item row="0" column="1"><widget class="QComboBox" name="firstPoint_ComboBox"/></item>
+         <item row="1" column="0"><widget class="QLabel"><property name="text"><string>End:</string></property></widget></item>
+         <item row="1" column="1"><widget class="QComboBox" name="secondPoint_ComboBox"/></item>
+        </layout>
+       </widget>
+      </item>
+      <!-- Curve panel -->
+      <item>
+       <widget class="QWidget" name="curve_Widget">
+        <layout class="QFormLayout">
+         <item row="0" column="0"><widget class="QLabel"><property name="text"><string>Curve:</string></property></widget></item>
+         <item row="0" column="1"><widget class="QComboBox" name="curve_ComboBox"/></item>
+        </layout>
+       </widget>
+      </item>
+      <!-- Start from -->
+      <item>
+       <layout class="QHBoxLayout">
+        <item><widget class="QLabel"><property name="text"><string>Start from:</string></property></widget></item>
+        <item><widget class="QRadioButton" name="fromStart_RadioButton"><property name="text"><string>Start</string></property><property name="checked"><bool>true</bool></property></widget></item>
+        <item><widget class="QRadioButton" name="fromEnd_RadioButton"><property name="text"><string>End</string></property></widget></item>
+        <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <item>
+    <!-- ═══ SPACING GROUP ═══ -->
+    <widget class="QGroupBox" name="spacing_GroupBox">
+     <property name="title"><string>Spacing</string></property>
+     <layout class="QVBoxLayout">
+      <item>
+       <layout class="QHBoxLayout">
+        <item><widget class="QRadioButton" name="byCount_RadioButton"><property name="text"><string>By count</string></property><property name="checked"><bool>true</bool></property></widget></item>
+        <item><widget class="QRadioButton" name="bySpacing_RadioButton"><property name="text"><string>By spacing</string></property></widget></item>
+        <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+       </layout>
+      </item>
+      <!-- Count row -->
+      <item>
+       <widget class="QWidget" name="count_Widget">
+        <layout class="QHBoxLayout" name="countLayout">
+         <property name="leftMargin"><number>0</number></property>
+         <property name="topMargin"><number>0</number></property>
+         <property name="rightMargin"><number>0</number></property>
+         <property name="bottomMargin"><number>0</number></property>
+         <item><widget class="QLabel"><property name="text"><string>Count:</string></property></widget></item>
+         <item><widget class="QLineEdit" name="count_LineEdit"><property name="minimumWidth"><number>100</number></property></widget></item>
+         <item><widget class="QToolButton" name="fxCount_ToolButton"><property name="text"><string>fx</string></property></widget></item>
+         <item><widget class="QLabel" name="countResult_Label"><property name="text"><string>---</string></property></widget></item>
+        </layout>
+       </widget>
+      </item>
+      <!-- Spacing row -->
+      <item>
+       <widget class="QWidget" name="spacing_Widget">
+        <layout class="QHBoxLayout" name="spacingLayout">
+         <property name="leftMargin"><number>0</number></property>
+         <property name="topMargin"><number>0</number></property>
+         <property name="rightMargin"><number>0</number></property>
+         <property name="bottomMargin"><number>0</number></property>
+         <item><widget class="QLabel"><property name="text"><string>Spacing:</string></property></widget></item>
+         <item><widget class="QLineEdit" name="spacing_LineEdit"><property name="minimumWidth"><number>100</number></property></widget></item>
+         <item><widget class="QToolButton" name="fxSpacing_ToolButton"><property name="text"><string>fx</string></property></widget></item>
+         <item><widget class="QLabel" name="spacingResult_Label"><property name="text"><string>---</string></property></widget></item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <item>
+    <!-- ═══ DISTRIBUTION GROUP ═══ -->
+    <widget class="QGroupBox" name="distribution_GroupBox">
+     <property name="title"><string>Distribution</string></property>
+     <layout class="QVBoxLayout">
+      <item>
+       <layout class="QHBoxLayout">
+        <item><widget class="QRadioButton" name="edgeOffsets_RadioButton"><property name="text"><string>Edge offsets</string></property><property name="checked"><bool>true</bool></property></widget></item>
+        <item><widget class="QRadioButton" name="centered_RadioButton"><property name="text"><string>Centered</string></property></widget></item>
+        <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+       </layout>
+      </item>
+      <!-- Top offset -->
+      <item>
+       <layout class="QHBoxLayout">
+        <item><widget class="QLabel"><property name="text"><string>Top offset:</string></property></widget></item>
+        <item><widget class="QLineEdit" name="topOffset_LineEdit"><property name="minimumWidth"><number>100</number></property></widget></item>
+        <item><widget class="QToolButton" name="fxTopOffset_ToolButton"><property name="text"><string>fx</string></property></widget></item>
+        <item><widget class="QLabel" name="topOffsetResult_Label"><property name="text"><string>---</string></property></widget></item>
+       </layout>
+      </item>
+      <!-- Bottom offset (hidden when Centered) -->
+      <item>
+       <widget class="QWidget" name="bottomOffset_Widget">
+        <layout class="QHBoxLayout" name="bottomOffsetLayout">
+         <property name="leftMargin"><number>0</number></property>
+         <property name="topMargin"><number>0</number></property>
+         <property name="rightMargin"><number>0</number></property>
+         <property name="bottomMargin"><number>0</number></property>
+         <item><widget class="QLabel"><property name="text"><string>Bottom offset:</string></property></widget></item>
+         <item><widget class="QLineEdit" name="bottomOffset_LineEdit"><property name="minimumWidth"><number>100</number></property></widget></item>
+         <item><widget class="QToolButton" name="fxBottomOffset_ToolButton"><property name="text"><string>fx</string></property></widget></item>
+         <item><widget class="QLabel" name="bottomOffsetResult_Label"><property name="text"><string>---</string></property></widget></item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <item>
+    <!-- ═══ BUTTONHOLE GROUP ═══ -->
+    <widget class="QGroupBox" name="buttonhole_GroupBox">
+     <property name="title"><string>Buttonhole</string></property>
+     <layout class="QVBoxLayout">
+      <!-- Size -->
+      <item>
+       <layout class="QHBoxLayout">
+        <item><widget class="QLabel"><property name="text"><string>Size:</string></property></widget></item>
+        <item><widget class="QLineEdit" name="size_LineEdit"><property name="minimumWidth"><number>100</number></property></widget></item>
+        <item><widget class="QToolButton" name="fxSize_ToolButton"><property name="text"><string>fx</string></property></widget></item>
+        <item><widget class="QLabel" name="sizeResult_Label"><property name="text"><string>---</string></property></widget></item>
+       </layout>
+      </item>
+      <!-- Angle preset + angle formula -->
+      <item>
+       <layout class="QHBoxLayout">
+        <item><widget class="QLabel"><property name="text"><string>Angle preset:</string></property></widget></item>
+        <item><widget class="QComboBox" name="anglePreset_ComboBox"><property name="minimumWidth"><number>160</number></property></widget></item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout">
+        <item><widget class="QLabel"><property name="text"><string>Angle:</string></property></widget></item>
+        <item><widget class="QLineEdit" name="angle_LineEdit"><property name="minimumWidth"><number>100</number></property></widget></item>
+        <item><widget class="QToolButton" name="fxAngle_ToolButton"><property name="text"><string>fx</string></property></widget></item>
+        <item><widget class="QLabel" name="angleResult_Label"><property name="text"><string>---</string></property></widget></item>
+       </layout>
+      </item>
+      <!-- Offset from path -->
+      <item>
+       <layout class="QHBoxLayout">
+        <item><widget class="QLabel"><property name="text"><string>Offset from path:</string></property></widget></item>
+        <item><widget class="QLineEdit" name="offsetFromPath_LineEdit"><property name="minimumWidth"><number>100</number></property></widget></item>
+        <item><widget class="QToolButton" name="fxOffsetFromPath_ToolButton"><property name="text"><string>fx</string></property></widget></item>
+        <item><widget class="QLabel" name="offsetFromPathResult_Label"><property name="text"><string>---</string></property></widget></item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <item>
+    <!-- ═══ COMPUTED VALUES ═══ -->
+    <widget class="QGroupBox" name="computed_GroupBox">
+     <property name="title"><string>Computed</string></property>
+     <layout class="QVBoxLayout">
+      <item><widget class="QLabel" name="usableLength_Label"><property name="text"><string>Usable length: (calculated on placement)</string></property></widget></item>
+      <item><widget class="QLabel" name="computedValue_Label"><property name="text"><string>Spacing: (calculated from count)</string></property></widget></item>
+     </layout>
+    </widget>
+   </item>
+
+   <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+
+   <!-- Hidden widgets required by DialogTool::Eval / initializeFormulaUi -->
+   <item>
+    <widget class="QLabel" name="labelEditFormula">
+     <property name="visible"><bool>false</bool></property>
+     <property name="text"><string/></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="labelResultCalculation">
+     <property name="visible"><bool>false</bool></property>
+     <property name="text"><string/></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPlainTextEdit" name="plainTextEditFormula">
+     <property name="visible"><bool>false</bool></property>
+    </widget>
+   </item>
+
+   <item>
+    <!-- ═══ BUTTONS ═══ -->
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     <property name="standardButtons"><set>QDialogButtonBox::Apply|QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

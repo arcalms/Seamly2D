@@ -203,6 +203,7 @@ private slots:
 
     void handleLineTool(bool checked);
     void handleLineIntersectTool(bool checked);
+    void handleButtonholeRowTool(bool checked);
 
     void handleCurveTool(bool checked);
     void handleSplineTool(bool checked);

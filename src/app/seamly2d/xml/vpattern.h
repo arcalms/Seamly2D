@@ -160,6 +160,8 @@ private:
                                      const Document &parse, const QString &type);
     void           ParseLineElement(VMainGraphicsScene *scene, const QDomElement &domElement,
                                     const Document &parse);
+    void           ParseToolButtonholeRow(VMainGraphicsScene *scene, const QDomElement &domElement,
+                                          const Document &parse);
     void           ParseSplineElement(VMainGraphicsScene *scene, QDomElement &domElement,
                                       const Document &parse, const QString &type);
     void           ParseArcElement(VMainGraphicsScene *scene, QDomElement &domElement,

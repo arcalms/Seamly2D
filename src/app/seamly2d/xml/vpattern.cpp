@@ -1276,6 +1276,14 @@ void VPattern::ParseLineElement(VMainGraphicsScene *scene, const QDomElement &do
 {
     SCASSERT(scene != nullptr)
     Q_ASSERT_X(not domElement.isNull(), Q_FUNC_INFO, "domElement is null");
+
+    const QString type = GetParametrString(domElement, AttrType, QString());
+    if (type == VToolButtonholeRow::ToolType)
+    {
+        ParseToolButtonholeRow(scene, domElement, parse);
+        return;
+    }
+
     try
     {
         quint32 id = 0;
@@ -1291,6 +1299,61 @@ void VPattern::ParseLineElement(VMainGraphicsScene *scene, const QDomElement &do
     catch (const VExceptionBadId &error)
     {
         VExceptionObjectError excep(tr("Error creating or updating line"), domElement);
+        excep.AddMoreInformation(error.ErrorMessage());
+        throw excep;
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VPattern::ParseToolButtonholeRow(VMainGraphicsScene *scene, const QDomElement &domElement,
+                                      const Document &parse)
+{
+    SCASSERT(scene != nullptr)
+    try
+    {
+        quint32 id = 0;
+        ToolsCommonAttributes(domElement, id);
+
+        const QString modeStr = GetParametrString(domElement, QStringLiteral("mode"), QStringLiteral("straight"));
+        const VToolButtonholeRow::PathMode mode =
+            (modeStr == QStringLiteral("curve")) ? VToolButtonholeRow::Curve : VToolButtonholeRow::Straight;
+
+        const quint32 firstPointId  = GetParametrUInt(domElement, AttrFirstPoint,  NULL_ID_STR);
+        const quint32 secondPointId = GetParametrUInt(domElement, AttrSecondPoint, NULL_ID_STR);
+        const quint32 curveId       = GetParametrUInt(domElement, AttrCurve,       NULL_ID_STR);
+
+        const QString sfStr = GetParametrString(domElement, QStringLiteral("startFrom"), QStringLiteral("start"));
+        const VToolButtonholeRow::StartFrom startFrom =
+            (sfStr == QStringLiteral("end")) ? VToolButtonholeRow::FromEnd : VToolButtonholeRow::FromStart;
+
+        const QString smStr = GetParametrString(domElement, QStringLiteral("spacingMode"), QStringLiteral("byCount"));
+        const VToolButtonholeRow::SpacingMode spacingMode =
+            (smStr == QStringLiteral("bySpacing")) ? VToolButtonholeRow::BySpacing : VToolButtonholeRow::ByCount;
+
+        const QString formulaCount        = GetParametrString(domElement, QStringLiteral("count"),          QStringLiteral("5"));
+        const QString formulaSpacing      = GetParametrString(domElement, QStringLiteral("spacing"),        QStringLiteral("0"));
+
+        const QString dmStr = GetParametrString(domElement, QStringLiteral("distributionMode"), QStringLiteral("edgeOffsets"));
+        const VToolButtonholeRow::DistMode distMode =
+            (dmStr == QStringLiteral("centered")) ? VToolButtonholeRow::Centered : VToolButtonholeRow::EdgeOffsets;
+
+        const QString formulaTopOffset    = GetParametrString(domElement, QStringLiteral("topOffset"),      QStringLiteral("0"));
+        const QString formulaBottomOffset = GetParametrString(domElement, QStringLiteral("bottomOffset"),   QStringLiteral("0"));
+        const QString formulaSize         = GetParametrString(domElement, QStringLiteral("size"),           QStringLiteral("10"));
+        const QString formulaAngle        = GetParametrString(domElement, QStringLiteral("angle"),          QStringLiteral("90"));
+        const QString formulaOffsetFromPath = GetParametrString(domElement, QStringLiteral("offsetFromPath"), QStringLiteral("0"));
+
+        VToolButtonholeRow::Create(id, mode, firstPointId, secondPointId, curveId,
+                                   startFrom, spacingMode,
+                                   formulaCount, formulaSpacing,
+                                   distMode,
+                                   formulaTopOffset, formulaBottomOffset,
+                                   formulaSize, formulaAngle, formulaOffsetFromPath,
+                                   scene, this, data, parse, Source::FromFile);
+    }
+    catch (const VExceptionBadId &error)
+    {
+        VExceptionObjectError excep(tr("Error creating or updating buttonhole row"), domElement);
         excep.AddMoreInformation(error.ErrorMessage());
         throw excep;
     }
@@ -4138,7 +4201,7 @@ QT_WARNING_DISABLE_GCC("-Wswitch-default")
 QRectF VPattern::ActiveDrawBoundingRect() const
 {
     // This check helps to find missed tools in the switch
-    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 54, "Not all tools were used.");
+    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 55, "Not all tools were used.");
 
     QRectF rect;
 

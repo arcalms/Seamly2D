@@ -1356,6 +1356,32 @@
                  </property>
                 </widget>
                </item>
+               <item row="2" column="0">
+                <widget class="QToolButton" name="buttonholeRow_ToolButton">
+                 <property name="enabled">
+                  <bool>false</bool>
+                 </property>
+                 <property name="toolTip">
+                  <string>Place evenly spaced buttonholes along a line or curve</string>
+                 </property>
+                 <property name="text">
+                  <string notr="true">...</string>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="share/resources/toolicon.qrc">
+                   <normaloff>:/toolicon/svg/buttonhole_row.svg</normaloff>:/toolicon/svg/buttonhole_row.svg</iconset>
+                 </property>
+                 <property name="iconSize">
+                  <size>
+                   <width>32</width>
+                   <height>32</height>
+                  </size>
+                 </property>
+                 <property name="checkable">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
               </layout>
              </widget>
              <widget class="QWidget" name="curves_Page">

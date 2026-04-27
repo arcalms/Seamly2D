@@ -503,13 +503,92 @@ qreal VAbstractCurve::PathLength(const QVector<QPointF> &path)
         return 0;
     }
 
-    QPainterPath splinePath;
-    splinePath.moveTo(path.at(0));
+    qreal length = 0.0;
     for (qint32 i = 1; i < path.count(); ++i)
     {
-        splinePath.lineTo(path.at(i));
+        const qreal dx = path.at(i).x() - path.at(i - 1).x();
+        const qreal dy = path.at(i).y() - path.at(i - 1).y();
+        length += qSqrt(dx * dx + dy * dy);
     }
-    return splinePath.length();
+    return length;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// Returns the point at arc-length distance along the polyline approximation of a curve.
+// Clamps distance to [0, totalLength]. Skips zero-length segments to avoid NaN.
+QPointF VAbstractCurve::PointAtLength(const QVector<QPointF> &points, qreal distance)
+{
+    if (points.size() < 2)
+    {
+        return points.isEmpty() ? QPointF() : points.first();
+    }
+
+    const qreal totalLength = PathLength(points);
+    distance = qBound(0.0, distance, totalLength);
+
+    qreal accumulated = 0.0;
+    for (int i = 0; i < points.size() - 1; ++i)
+    {
+        const qreal dx = points.at(i + 1).x() - points.at(i).x();
+        const qreal dy = points.at(i + 1).y() - points.at(i).y();
+        const qreal segLen = qSqrt(dx * dx + dy * dy);
+
+        if (segLen < 1e-6)
+        {
+            continue;
+        }
+
+        if (accumulated + segLen >= distance)
+        {
+            const qreal t = (distance - accumulated) / segLen;
+            return QPointF(points.at(i).x() + t * dx,
+                           points.at(i).y() + t * dy);
+        }
+        accumulated += segLen;
+    }
+    return points.last();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// Returns the tangent angle (degrees) at arc-length distance along the curve.
+// Uses a symmetric finite difference over a scale-relative epsilon to avoid single-segment angle jumps.
+qreal VAbstractCurve::AngleAtLength(const QVector<QPointF> &points, qreal distance)
+{
+    if (points.size() < 2)
+    {
+        return 0.0;
+    }
+
+    const qreal totalLength = PathLength(points);
+    if (totalLength < 1e-6)
+    {
+        return 0.0;
+    }
+
+    distance = qBound(0.0, distance, totalLength);
+
+    // Scale-aware epsilon: 0.1% of path length, at least 0.01 units
+    const qreal eps = qMax(0.01, totalLength * 0.001);
+    const QPointF p1 = PointAtLength(points, qMax(0.0,          distance - eps));
+    const QPointF p2 = PointAtLength(points, qMin(totalLength,  distance + eps));
+
+    const qreal dx = p2.x() - p1.x();
+    const qreal dy = p2.y() - p1.y();
+    if (qSqrt(dx * dx + dy * dy) < 1e-6)
+    {
+        // Fallback: use angle of nearest non-degenerate segment
+        for (int i = 0; i < points.size() - 1; ++i)
+        {
+            const QLineF seg(points.at(i), points.at(i + 1));
+            if (seg.length() > 1e-6)
+            {
+                return seg.angle();
+            }
+        }
+        return 0.0;
+    }
+
+    return QLineF(p1, p2).angle();
 }
 
 //---------------------------------------------------------------------------------------------------------------------

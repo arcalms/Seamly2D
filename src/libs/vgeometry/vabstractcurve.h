@@ -113,6 +113,8 @@ public:
     void                     setLineWeight(const QString &lineWeight);
 
     static qreal             PathLength(const QVector<QPointF> &path);
+    static QPointF           PointAtLength(const QVector<QPointF> &points, qreal distance);
+    static qreal             AngleAtLength(const QVector<QPointF> &points, qreal distance);
 
     QPointF                  getFirstPoint();
     QPointF                  getLastPoint();

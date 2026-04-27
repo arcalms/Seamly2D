@@ -1205,6 +1205,25 @@ void MainWindow::handleLineIntersectTool(bool checked)
     );
 }
 
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief handleButtonholeRowTool handler for buttonhole row tool.
+ * @param checked true - button checked.
+ */
+void MainWindow::handleButtonholeRowTool(bool checked)
+{
+    ToolSelectPointByRelease();
+    SetToolButtonWithApply<DialogButtonholeRow>
+    (
+        checked,
+        Tool::ButtonholeRow,
+        ":/cursor/line_cursor.png",
+        tr("<b>Tool::Buttonhole Row:</b> Select start point or curve"),
+        &MainWindow::ClosedDrawDialogWithApply<VToolButtonholeRow>,
+        &MainWindow::ApplyDrawDialog<VToolButtonholeRow>
+    );
+}
+
 //Curves
 //---------------------------------------------------------------------------------------------------------------------
 /**
@@ -2883,11 +2902,12 @@ void MainWindow::initializeToolButtons()
     connect(ui->arrowPointer_ToolButton, &QToolButton::clicked, this, &MainWindow::handleArrowTool);
 
     // This check helps to find missed tools
-    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 54, "Check if all tools were connected.");
+    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 55, "Check if all tools were connected.");
 
     connect(ui->pointAtDistanceAngle_ToolButton, &QToolButton::clicked,
             this, &MainWindow::handlePointAtDistanceAngleTool);
     connect(ui->line_ToolButton,           &QToolButton::clicked, this, &MainWindow::handleLineTool);
+    connect(ui->buttonholeRow_ToolButton,  &QToolButton::clicked, this, &MainWindow::handleButtonholeRowTool);
     connect(ui->alongLine_ToolButton,      &QToolButton::clicked, this, &MainWindow::handleAlongLineTool);
     connect(ui->shoulderPoint_ToolButton,  &QToolButton::clicked, this, &MainWindow::handleShoulderPointTool);
     connect(ui->normal_ToolButton,         &QToolButton::clicked, this, &MainWindow::handleNormalTool);
@@ -3423,7 +3443,7 @@ QT_WARNING_DISABLE_GCC("-Wswitch-default")
 void MainWindow::CancelTool()
 {
     // This check helps to find missed tools in the switch
-    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 54, "Not all tools were handled.");
+    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 55, "Not all tools were handled.");
 
     qCDebug(vMainWindow, "Canceling tool.");
     dialogTool.clear();
@@ -3589,6 +3609,9 @@ void MainWindow::CancelTool()
             break;
         case Tool::InsertNodes:
             ui->insertNodes_ToolButton->setChecked(false);
+            break;
+        case Tool::ButtonholeRow:
+            ui->buttonholeRow_ToolButton->setChecked(false);
             break;
     }
 
@@ -4984,7 +5007,7 @@ void MainWindow::setToolsEnabled(bool enable)
     }
 
     // This check helps to find missed tools
-    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 54, "Not all tools were handled.");
+    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 55, "Not all tools were handled.");
 
     //Toolbox Drafting Tools
     //Points
@@ -5003,6 +5026,7 @@ void MainWindow::setToolsEnabled(bool enable)
     //Lines
     ui->line_ToolButton->setEnabled(draftTools);
     ui->lineIntersect_ToolButton->setEnabled(draftTools);
+    ui->buttonholeRow_ToolButton->setEnabled(draftTools);
 
     //Curves
     ui->curve_ToolButton->setEnabled(draftTools);
@@ -5510,7 +5534,7 @@ QT_WARNING_DISABLE_GCC("-Wswitch-default")
 void MainWindow::LastUsedTool()
 {
     // This check helps to find missed tools in the switch
-    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 54, "Not all tools were handled.");
+    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 55, "Not all tools were handled.");
 
     if (currentTool == lastUsedTool)
     {
@@ -5703,6 +5727,10 @@ void MainWindow::LastUsedTool()
         case Tool::InsertNodes:
             ui->insertNodes_ToolButton->setChecked(true);
             handleInsertNodesTool(true);
+            break;
+        case Tool::ButtonholeRow:
+            ui->buttonholeRow_ToolButton->setChecked(true);
+            handleButtonholeRowTool(true);
             break;
     }
 }

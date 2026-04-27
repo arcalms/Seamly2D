@@ -68,6 +68,7 @@
 #include "toolcurve/vtoolsplinepath.h"
 #include "toolcurve/vtoolcubicbezierpath.h"
 #include "vtoolline.h"
+#include "vtoolbuttonholerow.h"
 #include "toolpoint/toolsinglepoint/toolcut/vtoolcutspline.h"
 #include "toolpoint/toolsinglepoint/toolcut/vtoolcutsplinepath.h"
 #include "toolpoint/toolsinglepoint/toolcut/vtoolcutarc.h"

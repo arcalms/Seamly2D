@@ -1,5 +1,6 @@
 <RCC>
     <qresource prefix="/">
+        <file>toolicon/svg/buttonhole_row.svg</file>
         <file>toolicon/32x32/along_line.png</file>
         <file>toolicon/32x32/along_line@2x.png</file>
         <file>toolicon/32x32/arc.png</file>

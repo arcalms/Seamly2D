@@ -26,6 +26,7 @@ HEADERS += \
     $$PWD/drawTools/toolpoint/toolsinglepoint/toollinepoint/vtoollinepoint.h \
     $$PWD/drawTools/toolpoint/toolsinglepoint/vtoollineintersect.h \
     $$PWD/drawTools/vtoolline.h \
+    $$PWD/drawTools/vtoolbuttonholerow.h \
     $$PWD/drawTools/toolpoint/toolsinglepoint/toollinepoint/vtoolheight.h \
     $$PWD/drawTools/toolpoint/toolsinglepoint/toollinepoint/vtoolendline.h \
     $$PWD/drawTools/toolpoint/toolsinglepoint/toollinepoint/vtoolbisector.h \
@@ -88,6 +89,7 @@ SOURCES += \
     $$PWD/drawTools/toolpoint/toolsinglepoint/toollinepoint/vtoollinepoint.cpp \
     $$PWD/drawTools/toolpoint/toolsinglepoint/vtoollineintersect.cpp \
     $$PWD/drawTools/vtoolline.cpp \
+    $$PWD/drawTools/vtoolbuttonholerow.cpp \
     $$PWD/drawTools/toolpoint/toolsinglepoint/toollinepoint/vtoolheight.cpp \
     $$PWD/drawTools/toolpoint/toolsinglepoint/toollinepoint/vtoolendline.cpp \
     $$PWD/drawTools/toolpoint/toolsinglepoint/toollinepoint/vtoolbisector.cpp \

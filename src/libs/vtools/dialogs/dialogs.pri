@@ -11,6 +11,7 @@ HEADERS += \
     $$PWD/tools/dialogarc.h \
     $$PWD/tools/dialogarcwithlength.h \
     $$PWD/tools/dialogbisector.h \
+    $$PWD/tools/dialogbuttonholerow.h \
     $$PWD/tools/dialogcurveintersectaxis.h \
     $$PWD/tools/dialogcutarc.h \
     $$PWD/tools/dialogcutspline.h \
@@ -58,6 +59,7 @@ SOURCES += \
     $$PWD/tools/dialogarc.cpp \
     $$PWD/tools/dialogarcwithlength.cpp \
     $$PWD/tools/dialogbisector.cpp \
+    $$PWD/tools/dialogbuttonholerow.cpp \
     $$PWD/tools/dialogcurveintersectaxis.cpp \
     $$PWD/tools/dialogcutarc.cpp \
     $$PWD/tools/dialogcutspline.cpp \
@@ -105,6 +107,7 @@ FORMS += \
     $$PWD/tools/dialogarc.ui \
     $$PWD/tools/dialogarcwithlength.ui \
     $$PWD/tools/dialogbisector.ui \
+    $$PWD/tools/dialogbuttonholerow.ui \
     $$PWD/tools/dialogcurveintersectaxis.ui \
     $$PWD/tools/dialogcutarc.ui \
     $$PWD/tools/dialogcutspline.ui \

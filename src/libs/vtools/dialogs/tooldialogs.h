@@ -94,6 +94,7 @@
 #include "tools/piece/internal_path_dialog.h"
 #include "tools/anchorpoint_dialog.h"
 #include "tools/insert_nodes_dialog.h"
+#include "tools/dialogbuttonholerow.h"
 
 #include "support/edit_formula_dialog.h"
 #include "support/dialogundo.h"
